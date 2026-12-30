@@ -1,0 +1,34 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9AC5DB4E-2A7B-4130-8C55-5893A1EAAB94}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Retex Inventory</AssemblyName>
+    <RootNamespace>Retex</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Dashboard.cs" />
+    <Compile Include="Grid.cs" />
+    <None Include="App.config" />
+    <Compile Include="Inventory.cs" />
+    <Compile Include="MainWindow.cs" />
+    <Compile Include="Editors.cs" />
+    <Compile Include="Tests.cs" />
+    <EmbeddedResource Include="logo.jpg"><LogicalName>logo.jpg</LogicalName></EmbeddedResource>
+    <Content Include="app.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
